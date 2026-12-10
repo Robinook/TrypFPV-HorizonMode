@@ -44,7 +44,7 @@ La DLL est copiée automatiquement dans `BepInEx\plugins\TrypHorizon\`.
 2. En jeu, appuie sur **F8** pour ouvrir l'overlay de debug.
 3. Bouge le manche de roll, repère quel axe réagit, puis fais pareil pour le pitch.
 4. Vérifie dans l'overlay que **manche à droite donne un roll positif** et que **manche vers l'avant donne un pitch positif**. Sinon, change `InvertRoll` / `InvertPitch`.
-5. Ferme le jeu et édite `BepInEx\config\fr.robinood.tryphorizon.cfg`.
+5. Ferme le jeu et édite `BepInEx\config\fr.robinood.tryphorizon.cfg`. Un exemple commenté est fourni dans [`config/`](config/fr.robinood.tryphorizon.cfg).
 
 Avec EdgeTX en ordre AETR, la configuration habituelle est roll = axe 0 (X) et pitch = axe 1 (Y). L'overlay sert à le confirmer.
 
@@ -82,3 +82,7 @@ Le log `BepInEx\LogOutput.log` indique quel objet a été détecté.
 ## ⚠️ Mode RACE / classement
 
 Le mode Horizon facilite le pilotage. Coupe le mod (`Enabled = false`) avant de faire des temps qui partent dans le classement mondial.
+
+## Licence
+
+MIT. Voir [LICENSE](LICENSE). Mod non officiel, sans lien avec les développeurs de TRYP FPV.
