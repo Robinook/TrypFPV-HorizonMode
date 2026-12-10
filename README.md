@@ -79,6 +79,25 @@ Dans ce cas :
 
 Le log `BepInEx\LogOutput.log` indique quel objet a été détecté.
 
+## Linux / Steam Deck (Proton)
+
+TRYP FPV tourne sous Linux via Proton : c'est la version Windows du jeu, donc le mod Windows fonctionne tel quel (Wine fournit `winmm.dll` et `user32.dll`).
+
+1. **BepInEx** : prends la version **Windows x64**, pas la version Linux, et décompresse-la à côté du `.exe`.
+2. **Options de lancement Steam** du jeu :
+   ```
+   WINEDLLOVERRIDES="winhttp=n,b" %command%
+   ```
+3. **Steam Input** : désactive-le pour la radio (propriétés du jeu → Contrôleur), sinon elle risque de ne pas être vue comme joystick.
+4. **Compiler sous Linux** : installe le .NET SDK 8 (`sudo apt install dotnet-sdk-8.0`, ou `dotnet-sdk` sur Arch/SteamOS via le gestionnaire de paquets), puis :
+   ```bash
+   dotnet build -c Release
+   # si le jeu est ailleurs (autre bibliothèque Steam, Flatpak...) :
+   dotnet build -c Release -p:GameDir="$HOME/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/TRYP FPV"
+   ```
+   La DLL est copiée automatiquement dans `BepInEx/plugins/TrypHorizon/`.
+5. En vol, **F8** pour vérifier que la radio est détectée.
+
 ## ⚠️ Mode RACE / classement
 
 Le mode Horizon facilite le pilotage. Coupe le mod (`Enabled = false`) avant de faire des temps qui partent dans le classement mondial.
